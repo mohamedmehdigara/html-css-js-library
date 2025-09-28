@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The City Library</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind to use Inter font and define custom colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'library-primary': '#4f46e5', // Indigo-600
+                        'library-accent': '#10b981',  // Emerald-500
+                        'library-bg': '#f9fafb',    // Gray-50
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for better aesthetics */
+        .book-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        .book-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .btn-available {
+            transition: background-color 0.15s;
+        }
+        .btn-available:hover {
+            background-color: #059669; /* Darker emerald */
+        }
+    </style>
+</head>
+<body class="bg-library-bg font-sans min-h-screen flex flex-col">
+
+    <!-- Header and Navigation -->
+    <header class="bg-library-primary shadow-lg sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center">
+            <h1 class="text-3xl font-extrabold text-white tracking-tight mb-2 sm:mb-0">
+                <span class="inline-block transform -rotate-6 text-library-accent mr-1">📚</span> The City Library
+            </h1>
+            <nav class="space-x-4">
+                <a href="#catalog-section" class="text-white hover:text-library-accent transition duration-150">Catalog</a>
+                <a href="#" class="text-white hover:text-library-accent transition duration-150">Events</a>
+                <a href="#footer-section" class="text-white hover:text-library-accent transition duration-150">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow pt-8 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Hero Section -->
+            <section class="mb-12 bg-white p-6 md:p-12 rounded-xl shadow-2xl border-b-4 border-library-accent">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Discover Your Next Favorite Story.</h2>
+                <p class="text-lg text-gray-600 mb-6">
+                    Explore our vast digital and physical collections, from timeless classics to the latest bestsellers. Knowledge awaits!
+                </p>
+                <button onclick="document.getElementById('search-input').focus()"
+                    class="bg-library-accent text-white px-6 py-3 rounded-lg font-semibold shadow-md hover:bg-emerald-600 transition duration-300 transform hover:scale-105">
+                    Start Browsing Now
+                </button>
+            </section>
+
+            <!-- Search and Filter Bar -->
+            <section id="catalog-section" class="mb-10 p-6 bg-white rounded-xl shadow-lg">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Book Catalog</h3>
+                <div class="flex flex-col md:flex-row gap-4">
+                    <input type="text" id="search-input" onkeyup="filterBooks()" placeholder="Search by title, author, or genre..."
+                           class="flex-grow p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-library-primary focus:border-library-primary">
+                    <select id="genre-filter" onchange="filterBooks()"
+                            class="p-3 border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-library-primary focus:border-library-primary w-full md:w-48">
+                        <option value="All">All Genres</option>
+                        <!-- Options will be populated by JS -->
+                    </select>
+                </div>
+            </section>
+
+            <!-- Book Display Area -->
+            <section id="book-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></section>
+
+            <!-- Message Box (for checkout success/error) -->
+            <div id="message-box" class="fixed bottom-4 right-4 p-4 rounded-lg shadow-xl hidden transition-opacity duration-300 opacity-0 z-20" role="alert">
+                <p id="message-text" class="font-semibold"></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer-section" class="bg-gray-800 text-white mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                <div>
+                    <h4 class="text-lg font-semibold text-library-accent mb-3">Operating Hours</h4>
+                    <p class="text-sm">Mon - Fri: 9:00 AM - 8:00 PM</p>
+                    <p class="text-sm">Sat: 10:00 AM - 5:00 PM</p>
+                    <p class="text-sm">Sun: Closed</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-library-accent mb-3">Contact Us</h4>
+                    <p class="text-sm">123 Bookworm Lane, Metropolis</p>
+                    <p class="text-sm">Phone: (555) LIBRARY</p>
+                    <p class="text-sm">Email: info@citylibrary.org</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-library-accent mb-3">Follow Us</h4>
+                    <div class="flex justify-center md:justify-start space-x-4 mt-2">
+                        <!-- Simple social media placeholders (using emoji for simplicity) -->
+                        <span class="text-xl hover:text-library-accent transition">📘</span>
+                        <span class="text-xl hover:text-library-accent transition">🐦</span>
+                        <span class="text-xl hover:text-library-accent transition">📸</span>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 pt-4 border-t border-gray-700 text-center text-sm text-gray-500">
+                &copy; 2025 The City Library. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Library Data Model ---
+        let books = [
+            { id: 1, title: "The Martian Chronicles", author: "Ray Bradbury", genre: "Sci-Fi", status: "Available" },
+            { id: 2, title: "Pride and Prejudice", author: "Jane Austen", genre: "Classic", status: "Available" },
+            { id: 3, title: "Educated: A Memoir", author: "Tara Westover", genre: "Biography", status: "Checked Out" },
+            { id: 4, title: "The Nightingale", author: "Kristin Hannah", genre: "Historical Fiction", status: "Available" },
+            { id: 5, title: "Sapiens: A Brief History of Humankind", author: "Yuval Noah Harari", genre: "Non-Fiction", status: "Available" },
+            { id: 6, title: "Project Hail Mary", author: "Andy Weir", genre: "Sci-Fi", status: "Available" },
+            { id: 7, title: "1984", author: "George Orwell", genre: "Classic", status: "Checked Out" },
+            { id: 8, title: "Where the Crawdads Sing", author: "Delia Owens", genre: "Fiction", status: "Available" },
+            { id: 9, title: "The Hobbit", author: "J.R.R. Tolkien", genre: "Fantasy", status: "Available" },
+            { id: 10, title: "Astrophysics for People in a Hurry", author: "Neil deGrasse Tyson", genre: "Non-Fiction", status: "Available" },
+        ];
+
+        // --- Utility Functions ---
+
+        /**
+         * Displays a temporary notification message at the bottom right.
+         * @param {string} message - The text to display.
+         * @param {string} type - 'success' or 'error'.
+         */
+        function showMessage(message, type) {
+            const box = document.getElementById('message-box');
+            const text = document.getElementById('message-text');
+
+            // Reset classes
+            box.className = "fixed bottom-4 right-4 p-4 rounded-lg shadow-xl transition-opacity duration-300 opacity-0 z-20";
+
+            if (type === 'success') {
+                box.classList.add('bg-library-accent', 'text-white');
+            } else if (type === 'error') {
+                box.classList.add('bg-red-500', 'text-white');
+            } else {
+                box.classList.add('bg-gray-700', 'text-white');
+            }
+
+            text.textContent = message;
+
+            // Show and fade in
+            box.classList.remove('hidden', 'opacity-0');
+            box.classList.add('opacity-100');
+
+            // Hide after 3 seconds
+            setTimeout(() => {
+                box.classList.remove('opacity-100');
+                box.classList.add('opacity-0');
+                setTimeout(() => {
+                    box.classList.add('hidden');
+                }, 300); // Wait for fade-out transition
+            }, 3000);
+        }
+
+
+        // --- Book Rendering and Interactivity ---
+
+        /**
+         * Handles the click event for checking out a book.
+         * @param {number} bookId - The ID of the book to check out.
+         */
+        function checkoutBook(bookId) {
+            const book = books.find(b => b.id === bookId);
+            if (book && book.status === "Available") {
+                // Simulate checkout process
+                book.status = "Checked Out";
+                renderBooks(books); // Re-render the list to update status
+                showMessage(`Successfully checked out: "${book.title}"! Enjoy your reading.`, 'success');
+            } else if (book) {
+                showMessage(`Sorry, "${book.title}" is currently checked out.`, 'error');
+            }
+        }
+
+        /**
+         * Renders the list of books to the display area.
+         * @param {Array<Object>} filteredBooks - The array of books to display.
+         */
+        function renderBooks(filteredBooks) {
+            const bookListContainer = document.getElementById('book-list');
+            bookListContainer.innerHTML = ''; // Clear existing content
+
+            if (filteredBooks.length === 0) {
+                bookListContainer.innerHTML = `
+                    <div class="col-span-full text-center py-10 bg-white rounded-xl shadow-md">
+                        <p class="text-xl text-gray-500">No books found matching your criteria. Try a different search!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredBooks.forEach(book => {
+                const isAvailable = book.status === "Available";
+                const statusColor = isAvailable ? 'text-library-accent bg-emerald-100' : 'text-red-500 bg-red-100';
+                const buttonClass = isAvailable ? 'bg-library-accent btn-available text-white hover:bg-emerald-600' : 'bg-gray-300 text-gray-600 cursor-not-allowed';
+                const buttonText = isAvailable ? 'Check Out' : 'Checked Out';
+
+                const bookCard = document.createElement('div');
+                bookCard.className = 'book-card bg-white p-5 rounded-xl shadow-lg border border-gray-100 flex flex-col justify-between';
+                bookCard.innerHTML = `
+                    <div>
+                        <span class="text-xs font-medium ${statusColor} px-2 py-0.5 rounded-full mb-3 inline-block">${book.status}</span>
+                        <h4 class="text-lg font-bold text-gray-900 mb-1">${book.title}</h4>
+                        <p class="text-sm text-gray-600 italic mb-3">By ${book.author}</p>
+                        <p class="text-xs text-library-primary font-medium mb-4 uppercase tracking-wider">${book.genre}</p>
+                    </div>
+                    <button id="btn-${book.id}"
+                            onclick="${isAvailable ? `checkoutBook(${book.id})` : ''}"
+                            class="w-full mt-3 px-4 py-2 rounded-lg font-semibold transition duration-150 shadow-md ${buttonClass}"
+                            ${isAvailable ? '' : 'disabled'}>
+                        ${buttonText}
+                    </button>
+                `;
+                bookListContainer.appendChild(bookCard);
+            });
+        }
+
+        // --- Search and Filter Logic ---
+
+        /**
+         * Populates the genre filter dropdown based on available books.
+         */
+        function populateGenreFilter() {
+            const genres = [...new Set(books.map(book => book.genre))].sort();
+            const filterSelect = document.getElementById('genre-filter');
+
+            genres.forEach(genre => {
+                const option = document.createElement('option');
+                option.value = genre;
+                option.textContent = genre;
+                filterSelect.appendChild(option);
+            });
+        }
+
+        /**
+         * Filters the book list based on search input and genre selection.
+         */
+        function filterBooks() {
+            const searchText = document.getElementById('search-input').value.toLowerCase();
+            const selectedGenre = document.getElementById('genre-filter').value;
+
+            const filtered = books.filter(book => {
+                const matchesSearch = searchText === '' ||
+                                      book.title.toLowerCase().includes(searchText) ||
+                                      book.author.toLowerCase().includes(searchText) ||
+                                      book.genre.toLowerCase().includes(searchText);
+
+                const matchesGenre = selectedGenre === 'All' || book.genre === selectedGenre;
+
+                return matchesSearch && matchesGenre;
+            });
+
+            renderBooks(filtered);
+        }
+
+        // --- Initialization ---
+
+        window.onload = function() {
+            populateGenreFilter();
+            filterBooks(); // Initial render
+            console.log("Library web application loaded successfully.");
+        };
+    </script>
+</body>
+</html>
